@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boshqaruv Paneli</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      background-color: #0E111A;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .panel, .mobile {
+      background-color: #161B2A;
+      border-radius: 15px;
+      padding: 20px;
+      width: 300px;
+    }
+
+    .panel h2, .mobile h2 {
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* Toggle Switch */
+    .toggle-container {
+      background-color: #1F2637;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+    }
+
+    .toggle-container label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .toggle-container p {
+      font-size: 12px;
+      color: #A0AEC0;
+      margin-top: 5px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 24px;
+    }
+
+    .switch input { 
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0;
+      right: 0; bottom: 0;
+      background-color: #555;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #00FFA3;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(26px);
+    }
+
+    /* Device Status */
+    .status {
+      background-color: #1F2637;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 10px;
+    }
+
+    .status p {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .progress-bar {
+      background-color: #2B334B;
+      border-radius: 10px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar div {
+      height: 100%;
+      width: 0;
+    }
+
+    .temp { background-color: #00B0FF; }
+    .humidity { background-color: #00FFA3; }
+    .soil { background-color: #FFA500; }
+  </style>
+</head>
+<body>
+
+  <!-- Boshqaruv Paneli -->
+  <div class="panel">
+    <!-- <h2>Boshqaruv Paneli <span style="float:right; color:#00FFA3;">● Online</span></h2> -->
+
+    <div class="toggle-container">
+      <label>Avtomatik rejim
+        <div class="switch">
+          <input type="checkbox" id="autoMode" checked>
+          <span class="slider"></span>
+        </div>
+      </label>
+      <p>AI avtomatik boshqaruvni ta'minlaydi</p>
+    </div>
+
+    <div class="toggle-container">
+      <label>Qo'lda boshqarish
+        <div class="switch">
+          <input type="checkbox" id="manualMode">
+          <span class="slider"></span>
+        </div>
+      </label>
+      <p>Foydalanuvchi tomonidan boshqarish</p>
+    </div>
+
+    <h3 style="margin-bottom: 10px ;">Qurilmalar holati</h3>
+    <div class="status">
+      <p>Sug'orish tizimi <span style="color:#00FFA3;">Active</span></p>
+    </div>
+    <div class="status">
+      <p>Shamollatish <span style="color:#A0AEC0;">Standby</span></p>
+    </div>
+  </div>
+
+  <!-- Mobile Device UI -->
+  <div class="mobile">
+    <h2>VerdAI <br><span style="font-weight:400; font-size:14px;">Mobile App</span></h2>
+
+    <div class="status">
+      <p>Harorat <span>24°C</span></p>
+      <div class="progress-bar"><div class="temp" style="width:60%"></div></div>
+    </div>
+
+    <div class="status">
+      <p>Namlik <span>65%</span></p>
+      <div class="progress-bar"><div class="humidity" style="width:65%"></div></div>
+    </div>
+
+    <div class="status">
+      <p>Tuproq <span>45%</span></p>
+      <div class="progress-bar"><div class="soil" style="width:45%"></div></div>
+    </div>
+  </div>
+
+  <script>
+    // JavaScript misoli: Auto va Manual rejim toggle qilish
+    const autoMode = document.getElementById('autoMode');
+    const manualMode = document.getElementById('manualMode');
+
+    autoMode.addEventListener('change', () => {
+      if(autoMode.checked) {
+        manualMode.checked = false;
+      }
+    });
+
+    manualMode.addEventListener('change', () => {
+      if(manualMode.checked) {
+        autoMode.checked = false;
+      }
+    });
+  </script>
+</body>
+</html>
